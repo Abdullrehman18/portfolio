@@ -1,90 +1,52 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anybody/standard.css";
+@import "@fontsource-variable/hanken-grotesk";
+
+/* Desktop, and phones held sideways: the scene fills the screen behind the copy. */
+@custom-variant wide {
+  @media (min-width: 64rem), (min-width: 40rem) and (max-height: 32rem) {
+    @slot;
+  }
+}
 
 @theme {
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
+  --color-muted-foreground: hsl(var(--muted-foreground));
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
   --color-card: hsl(var(--card));
 
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.7s ease-out forwards;
-  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.2s forwards;
-  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.4s forwards;
-  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.6s forwards;
-  --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
-  --animate-meteor: meteor 5s linear infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes pulse-subtle {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes meteor {
-    0% {
-      transform: rotate(215deg) translateX(0);
-      opacity: 1;
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: rotate(215deg) translateX(-500px);
-      opacity: 0;
-    }
-  }
+  --font-sans: "Hanken Grotesk Variable", sans-serif;
+  --font-display: "Anybody Variable", sans-serif;
 }
 
 @layer base {
+  /* Daylight in the studio */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 183 31% 74%;
+    --foreground: 190 54% 15%;
+    --muted-foreground: 190 25% 31%;
+    --card: 150 22% 96%;
+    --primary: 40 89% 61%;
+    --primary-foreground: 190 54% 13%;
+    --border: 185 20% 80%;
 
-    --card: 0 0% 100%;
-
-    --primary: 250 47% 60%;
-    --primary-foreground: 210 40% 98%;
-
-    --border: 214 32% 91%;
+    --header: 3.5rem;
+    /* Leaves room under the stage for the whole introduction on short phones. */
+    --stage: clamp(8rem, 100svh - 26.5rem, 40svh);
   }
 
+  /* Night in the studio */
   .dark {
-    --background: 222 47% 4%;
-    --foreground: 213 31% 91%;
-
-    --card: 222 47% 8%;
-
-    --primary: 250 65% 65%;
-    --primary-foreground: 213 31% 91%;
-
-    --border: 217 33% 20%;
+    --background: 190 56% 16%;
+    --foreground: 93 27% 94%;
+    --muted-foreground: 180 18% 74%;
+    --card: 191 53% 12%;
+    --border: 188 30% 25%;
   }
 
   * {
@@ -92,75 +54,170 @@
   }
 
   html {
-    @apply scroll-smooth;
+    @apply bg-background;
+    scroll-padding-top: calc(var(--header) + var(--stage));
+
+    @variant wide {
+      scroll-padding-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      @apply scroll-smooth;
+    }
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply text-foreground font-sans antialiased;
+  }
+
+  main {
+    padding-top: calc(var(--header) + var(--stage));
+
+    @variant wide {
+      padding-top: 0;
+    }
+  }
+
+  .font-display {
+    font-stretch: 112%;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-
-  @media (width >= 640px) {
-    max-width: 640px;
+@layer components {
+  /* Narrow screens pin the scene under the header and the copy scrolls beneath it. */
+  .studio {
+    @apply pointer-events-none fixed inset-x-0 top-(--header) z-40 h-(--stage) overflow-hidden bg-background
+      wide:top-0 wide:z-auto wide:h-lvh;
   }
-  @media (width >= 768px) {
-    max-width: 768px;
+
+  .studio canvas {
+    @apply block;
   }
-  @media (width >= 1024px) {
-    max-width: 1024px;
+
+  .site-header {
+    @apply fixed inset-x-0 top-0 z-50 flex h-(--header) items-center justify-between bg-background pr-1 pl-4
+      lg:h-16 lg:px-12;
   }
-  @media (width >= 1280px) {
-    max-width: 1280px;
+
+  .chapter {
+    @apply relative flex flex-col
+      wide:mb-[40svh] wide:min-h-svh wide:justify-center wide:px-6 wide:pt-20 wide:pb-8
+      wide:lg:px-12 wide:lg:pt-24 wide:lg:pb-12;
   }
-  @media (width >= 1400px) {
-    max-width: 1400px;
+
+  .chapter-hero {
+    @apply justify-center px-5 py-3 wide:py-16 wide:lg:px-12;
+    min-height: calc(100svh - var(--header) - var(--stage));
+
+    @variant wide {
+      min-height: 100svh;
+    }
   }
-}
 
-@utility text-glow {
-  @apply relative;
-  text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
-}
+  #contact {
+    min-height: calc(100svh - var(--header) - var(--stage) - 2.75rem);
 
-@utility card-hover {
-  @apply transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg;
-}
+    @variant wide {
+      min-height: 100svh;
+      margin-bottom: 0;
+    }
+  }
 
-@utility gradient-border {
-  @apply relative rounded-md;
-  background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
-  background-clip: padding-box;
-  border: 1px solid transparent;
-}
+  .hero-copy {
+    @apply wide:max-w-[40vw] wide:lg:max-w-[36vw];
+  }
 
-@utility cosmic-button {
-  @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium 
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
-         hover:scale-105 active:scale-95;
-}
+  .panel {
+    @apply grow border-t bg-card px-5 pt-7 pb-9
+      wide:w-[min(34rem,44vw)] wide:grow-0 wide:rounded-sm wide:border-0 wide:p-6
+      wide:lg:w-[min(34rem,40vw)] wide:lg:p-9;
+  }
 
-@utility star {
-  @apply absolute rounded-full bg-white;
-  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
-}
+  .panel-title {
+    @apply mb-5 font-display text-[2rem] leading-none font-extrabold text-balance xl:text-5xl;
+    font-stretch: 112%;
+  }
 
-@utility meteor {
-  @apply absolute bg-linear-to-r from-white via-white to-transparent rounded-full;
-  box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
-}
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-4 font-bold sm:px-5;
+  }
 
-#root {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
-  text-align: center;
-}
+  .button-primary {
+    @apply bg-primary text-primary-foreground hover:brightness-110;
+  }
 
-::-webkit-scrollbar{
-  display:none
+  .button-secondary {
+    @apply border-2 border-current hover:bg-card;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:no-underline;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-card focus:p-3;
+  }
+
+  .site-footer {
+    @apply relative flex items-center justify-between bg-card px-5 text-sm lg:px-12;
+  }
+
+  .fallback-image {
+    @apply mb-3 hidden aspect-video w-full object-cover;
+  }
+
+  /* Without WebGL this is a normal page with the screenshots inline. */
+  .no-3d {
+    --stage: 0px;
+
+    .studio {
+      @apply hidden;
+    }
+
+    .chapter {
+      @apply mx-auto mb-0 min-h-0 w-full max-w-3xl px-4 pt-10 pb-4 wide:pt-20;
+    }
+
+    .hero-copy,
+    .panel {
+      @apply w-full max-w-none;
+    }
+
+    .fallback-image {
+      @apply block;
+    }
+  }
+
+  @media print {
+    .studio,
+    .site-header,
+    .site-footer {
+      display: none;
+    }
+
+    main {
+      padding: 0;
+    }
+
+    .chapter,
+    #contact {
+      min-height: 0;
+      margin: 0;
+      padding: 1rem 0;
+    }
+
+    .panel,
+    .hero-copy {
+      width: 100%;
+      max-width: none;
+    }
+  }
 }

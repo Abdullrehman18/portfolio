@@ -1,62 +1,41 @@
-import { Mail, MapPin, Phone, Send, Github, Linkedin, Instagram, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 
-export const ContactSection = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    // Simulating success
-    setTimeout(() => {
-      alert("Message Sent! I'll get back to you soon.");
-      setIsSubmitting(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 1500);
-  };
+const email = "rehmanmcpe12@gmail.com";
 
-  return (
-    <section id="contact" className="py-20 px-4 bg-background">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <span className="px-4 py-1 text-xs font-bold rounded-full bg-primary/10 text-primary uppercase">Connect</span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">Get In Touch</h2>
-        </div>
+const links = [
+  { icon: Phone, label: "+92 331 2356900", href: "tel:+923312356900" },
+  { icon: Github, label: "GitHub", href: "https://github.com/Abdullrehman18", external: true },
+  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/AbdullRehman", external: true },
+];
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="space-y-8 p-8 rounded-3xl bg-secondary/10 border border-border">
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="p-4 rounded-2xl bg-primary/10 text-primary"><Mail /></div>
-                <div><p className="text-xs text-muted-foreground uppercase">Email</p><p className="font-medium">rehmanmcpe12@email.com</p></div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="p-4 rounded-2xl bg-primary/10 text-primary"><MapPin /></div>
-                <div><p className="text-xs text-muted-foreground uppercase">Location</p><p className="font-medium">Pakistan</p></div>
-              </div>
-            </div>
-            
-            <div className="pt-8">
-              <p className="text-sm text-muted-foreground mb-4">Follow My Journey</p>
-              <div className="flex gap-4">
-                {[Github, Linkedin, Instagram].map((Icon, i) => (
-                  <a key={i} href="#" className="p-3 rounded-xl bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary transition-all"><Icon size={20} /></a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <form className="p-8 rounded-3xl bg-card border border-border shadow-lg space-y-6" onSubmit={handleSubmit}>
-            <input type="text" placeholder="Your Name" required className="w-full p-4 rounded-xl border border-input bg-background focus:ring-2 focus:ring-primary outline-none" />
-            <input type="email" placeholder="Your Email" required className="w-full p-4 rounded-xl border border-input bg-background focus:ring-2 focus:ring-primary outline-none" />
-            <textarea placeholder="Tell me about your project..." rows={4} required className="w-full p-4 rounded-xl border border-input bg-background focus:ring-2 focus:ring-primary outline-none resize-none" />
-            <button type="submit" disabled={isSubmitting} className="w-full py-4 bg-primary text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:opacity-90">
-              {isSubmitting ? <Loader2 className="animate-spin" /> : <>Send Message <Send size={18} /></>}
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  );
-};
+export const ContactSection = () => (
+  <section id="contact" data-shot="contact" className="chapter" aria-labelledby="contact-title">
+    <div className="panel">
+      <h2 id="contact-title" className="panel-title">
+        Let&apos;s work together
+      </h2>
+      <p className="leading-relaxed">
+        I&apos;m based in Karachi. If you think I&apos;d fit your team, email me and I&apos;ll get back to you.
+      </p>
+      <a href={`mailto:${email}?subject=Job%20opportunity`} className="button-primary mt-6 w-full">
+        <Mail size={19} aria-hidden="true" />
+        Email me
+      </a>
+      <p className="mt-3 break-all select-all">{email}</p>
+      <ul className="mt-4 flex flex-wrap gap-x-5 border-t border-border pt-3">
+        {links.map(({ icon: Icon, label, href, external }) => (
+          <li key={label}>
+            <a
+              href={href}
+              className="text-link"
+              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              <Icon size={17} aria-hidden="true" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);

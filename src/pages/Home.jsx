@@ -1,35 +1,35 @@
+import { useEffect } from "react";
 import { Navbar } from "../components/Navbar";
-import { StarBackground } from "@/components/StarBackground";
+import { StudioScene } from "@/components/StudioScene";
 import { HeroSection } from "../components/HeroSection";
 import { AboutSection } from "../components/AboutSection";
 import { SkillsSection } from "../components/SkillsSection";
 import { ProjectsSection } from "../components/ProjectsSection";
 import { ContactSection } from "../components/ContactSection";
 import { Footer } from "../components/Footer";
-import { TestimonialSection } from "../components/Testimonial";
 
 export const Home = () => {
-  return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      {/* Theme Toggle */}
-      {/* Background Effects */}
-      <StarBackground />
+  useEffect(() => {
+    // The sections render after load, so the browser cannot resolve a shared #link itself.
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
-      {/* Navbar */}
+  return (
+    <>
+      <a href="#work" className="skip-link">
+        Skip to my work
+      </a>
+      <StudioScene />
       <Navbar />
-      {/* Main Content */}
-      <main>
+      <main className="relative">
         <HeroSection />
+        <ProjectsSection />
         <AboutSection />
         <SkillsSection />
-        <ProjectsSection />
-        <TestimonialSection />
         <ContactSection />
-        
       </main>
-
-      {/* Footer */}
       <Footer />
-    </div>
+    </>
   );
 };
