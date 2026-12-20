@@ -36,10 +36,10 @@ const THEMES = {
 };
 
 const IMAGES = {
-  toothGems: "/projects/tooth-gems.png",
+  coachFadipe: "/projects/coach-fadipe.png",
   retroShooter: "/projects/retro-shooter.png",
   decryptX: "/projects/decrypter.jpg",
-  horror: "/projects/horrorgame.png",
+  isleUI: "/projects/isleui.png",
 };
 
 const INTRO_SECONDS = 3.2;
@@ -87,9 +87,12 @@ export function createStudio(container, { dark }) {
       return [name, texture];
     }),
   );
-  // The horror title screen is mostly black, so the poster shows only its middle.
-  textures.horror.repeat.setScalar(0.4);
-  textures.horror.offset.set(0.3, 0.32);
+  // The IsleUI screenshot is mostly wallpaper, so the poster shows only the island panel.
+  textures.isleUI.repeat.set(0.5, 0.47);
+  textures.isleUI.offset.set(0.25, 0.53);
+  // The 16:10 site screenshot fills a wider monitor, so trim its top and bottom.
+  textures.coachFadipe.repeat.set(1, 0.84);
+  textures.coachFadipe.offset.set(0, 0.08);
   const studio = buildStudio(textures);
   scene.add(studio.room);
 

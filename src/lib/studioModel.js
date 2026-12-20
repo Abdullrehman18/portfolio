@@ -94,7 +94,7 @@ function buildDesk(room, textures) {
   for (const x of [-1.5, 1.5]) box(desk, [0.12, 1.16, 1.1], [x, 0.58, 0], ink);
 
   box(desk, [1.86, 1.08, 0.09], [-0.3, 2.05, -0.2], ink);
-  picture(desk, [1.74, 0.915], [-0.3, 2.08, -0.15], textures.toothGems);
+  picture(desk, [1.74, 0.915], [-0.3, 2.08, -0.15], textures.coachFadipe);
   box(desk, [0.14, 0.5, 0.1], [-0.3, 1.5, -0.3], ink);
   box(desk, [0.6, 0.04, 0.34], [-0.3, 1.28, -0.22], ink);
 
@@ -212,7 +212,7 @@ function buildArcade(room, textures) {
 
   const posters = [
     [2.9, textures.decryptX, [0.84, 0.84]],
-    [4.12, textures.horror, [1.2, 0.63]],
+    [4.12, textures.isleUI, [1.2, 0.63]],
   ];
   for (const [x, map, size] of posters) {
     box(room, [size[0] + 0.1, size[1] + 0.1, 0.06], [x, 3.8, -3.96], ink);

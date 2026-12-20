@@ -6,18 +6,12 @@ const chapters = [
     title: "Websites",
     projects: [
       {
-        title: "Tooth Gems PK",
+        title: "Coach Fadipe",
         description:
-          "A store website for my father's tooth gems business, with a product showcase and payment setup.",
-        tools: "HTML, CSS, e-commerce",
-        image: "/projects/tooth-gems.png",
-      },
-      {
-        title: "Ariel Tabak BJJ",
-        description: "A landing page for jiu-jitsu coaching, with a coaching form and light and dark themes.",
-        tools: "Next.js, TypeScript, Tailwind CSS",
-        live: "https://ariel-tabak.vercel.app",
-        code: "https://github.com/Abdullrehman18/ariel-tabak",
+          "A client website for a Dublin MMA fighter and coach, with programs, a gallery, a free plan, a calculator and session booking.",
+        tools: "HTML, CSS, JavaScript",
+        image: "/projects/coach-fadipe.png",
+        live: "https://coachfadipe.com",
       },
     ],
   },
@@ -32,12 +26,6 @@ const chapters = [
         image: "/projects/retro-shooter.png",
       },
       {
-        title: "Horror Escape",
-        description: "A horror game with no weapons, dark visuals and an unsettling soundtrack.",
-        tools: "Unity, C#",
-        image: "/projects/horrorgame.png",
-      },
-      {
         title: "Decrypt-X",
         description: "A text-based puzzle game that teaches computing through ciphers.",
         tools: "Python",
@@ -50,6 +38,26 @@ const chapters = [
     shot: "software",
     title: "Software",
     projects: [
+      {
+        title: "IsleUI",
+        description:
+          "A Windows app that adds a Dynamic Island, a Dock and a top bar, with notifications, media controls, tasks and notes. Published on the Microsoft Store.",
+        tools: "Python, HTML, CSS",
+        image: "/projects/isleui.png",
+        live: "https://apps.microsoft.com/detail/9NBN33P1PHN4",
+        liveLabel: "Microsoft Store",
+        code: "https://github.com/Abdullrehman18/IsleUI",
+      },
+      {
+        title: "NetPulse",
+        description:
+          "A mobile prototype that shows the device's connection state and retries a mock request, with an iOS-style interface and unit tests.",
+        tools: "React Native, Expo, TypeScript",
+        image: "/projects/netpulse.jpg",
+        live: "https://netpulse-bice.vercel.app",
+        liveLabel: "Live demo",
+        code: "https://github.com/Abdullrehman18/netpulse",
+      },
       {
         title: "SecureVault",
         description:
@@ -89,7 +97,7 @@ export const ProjectsSection = () => (
                     {project.live && (
                       <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-link">
                         <ExternalLink size={17} aria-hidden="true" />
-                        Visit site<span className="sr-only">: {project.title}</span>
+                        {project.liveLabel ?? "Visit site"}<span className="sr-only">: {project.title}</span>
                       </a>
                     )}
                     {project.code && (
